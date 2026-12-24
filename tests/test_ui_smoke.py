@@ -57,6 +57,13 @@ class UiSmokeTests(unittest.TestCase):
             source = nas / "PIECE.NC"
             source.write_text("G0 X0\nG1 X10 ; Fin\nM30\n", encoding="utf-8")
             resource = tmp / "resource"
+            assets = resource / "assets"
+            assets.mkdir(parents=True)
+            (assets / "logo.svg").write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64">'
+                '<rect width="64" height="64" fill="#1b668f"/></svg>',
+                encoding="utf-8",
+            )
             home = tmp / "home"
             home.mkdir()
             write_profile(

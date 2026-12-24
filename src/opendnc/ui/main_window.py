@@ -291,12 +291,11 @@ class MainWindow(QMainWindow):
             if source_size.isEmpty():
                 source_size.setWidth(52)
                 source_size.setHeight(52)
-            target_size = source_size.scaled(
-                52, 52, Qt.KeepAspectRatio, Qt.SmoothTransformation
-            )
+            target_size = source_size.scaled(52, 52, Qt.KeepAspectRatio)
             pixmap = QPixmap(target_size)
             pixmap.fill(Qt.transparent)
             painter = QPainter(pixmap)
+            painter.setRenderHint(QPainter.Antialiasing, True)
             try:
                 renderer.render(
                     painter,
