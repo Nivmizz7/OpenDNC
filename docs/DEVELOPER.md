@@ -125,11 +125,12 @@ Variables et définitions importantes :
 
 - `tests.yml` : validation, contrôles de cohérence, compilation Python et tests
   sur Linux et Windows.
-- `build-windows.yml` : compilation manuelle d'un installateur et publication
-  d'artefacts.
-- `release.yml` : déclenché par un tag `vX.Y.Z`, vérifie l'égalité entre le tag
-  et `src/opendnc/version.py`, teste, compile et crée la release GitHub avec
-  l'installateur, son `.sha256` et `build_info.json`.
+- `build-windows.yml` : déclenché manuellement (`workflow_dispatch`), vérifie
+  la version, teste, compile l'installateur Windows puis crée ou met à jour la
+  release GitHub `v<version>` avec l'installateur `.exe`, son `.sha256` et
+  `build_info.json`. Le tag de release est déduit de
+  `src/opendnc/version.py` ; aucun tag poussé automatiquement ne déclenche de
+  publication.
 
 Aucun secret n'est nécessaire pour un dépôt public. Pour un dépôt privé,
 utiliser uniquement le jeton fourni par GitHub Actions avec des permissions
@@ -141,7 +142,9 @@ minimales (`contents: write` pour publier une release).
   `src/opendnc/version.py` et `pyproject.toml`.
 - `profile_version` dans `machine.json` est distincte de la version du
   logiciel : elle identifie la révision du profil machine.
-- Les tags de release suivent `vMAJEUR.MINEUR.CORRECTIF`.
+- Les releases manuelles sont publiées avec le tag `vMAJEUR.MINEUR.CORRECTIF`
+  déduit de `src/opendnc/version.py` ; pour publier une nouvelle version,
+  modifier la version dans `src/opendnc/version.py` et `pyproject.toml`.
 - Chaque build enregistre les versions et commits exacts dans
   `build_info.json`.
 

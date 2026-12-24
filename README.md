@@ -202,7 +202,8 @@ préservation des données lors d'une mise à jour simulée.
 6. Mettre à jour `src/opendnc/version.py`, `pyproject.toml` et la documentation
    machine.
 7. Valider avec `python tools/validate_profile.py` puis exécuter les tests.
-8. Publier un tag de version et compiler l'installateur.
+8. Lancer le workflow manuel `build-windows.yml` pour compiler et publier
+   l'installateur.
 
 Ne jamais placer de secret, mot de passe ou information sensible dans un dépôt
 machine. La procédure détaillée est dans `docs/MACHINE.md`.
@@ -234,14 +235,16 @@ compilation : seuls les fichiers du dépôt courant sont utilisés.
 
 1. Le dépôt doit contenir la version voulue dans `src/opendnc/version.py` et
    `pyproject.toml`, ainsi que le profil machine à jour.
-2. Créer et pousser un tag `vMAJEUR.MINEUR.CORRECTIF`.
-3. Le workflow `release.yml` vérifie le tag, lance les tests, compile et
-   publie l'installateur, son empreinte SHA-256 et `build_info.json`.
-4. Télécharger l'installateur sur un poste connecté, le copier sur une clé USB
+2. Dans GitHub Actions, lancer manuellement le workflow
+   `build-windows.yml` (« Run workflow »). Il déduit le tag `v<version>`,
+   vérifie la version, lance les tests, compile et publie la release GitHub
+   avec l'installateur `.exe`, son empreinte SHA-256 et `build_info.json`.
+   Aucune publication automatique n'est déclenchée par un tag.
+3. Télécharger l'installateur sur un poste connecté, le copier sur une clé USB
    ou un support local, puis l'exécuter sur le PC machine hors ligne.
-5. L'installateur remplace les fichiers applicatifs et les valeurs par défaut
+4. L'installateur remplace les fichiers applicatifs et les valeurs par défaut
    tout en conservant les surcharges locales et les données utilisateur.
-6. La désinstallation propose une suppression optionnelle des données
+5. La désinstallation propose une suppression optionnelle des données
    utilisateur, désactivée par défaut.
 
 Aucun mécanisme de mise à jour automatique n'est intégré. Le détail est dans

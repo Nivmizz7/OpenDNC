@@ -1,4 +1,4 @@
-name: Compilation Windows
+name: Release Windows (manuelle)
 
 on:
   workflow_dispatch:
@@ -9,11 +9,11 @@ on:
         default: ""
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-windows:
-    name: Exécutable et installateur Windows
+    name: Exécutable, installateur et release Windows
     runs-on: windows-latest
     steps:
       - name: Récupérer le dépôt
@@ -36,6 +36,23 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Déterminer et vérifier le tag de release
+        id: release
+        shell: pwsh
+        env:
+          PYTHONPATH: src
+        run: |
+          $version = (python -c "from opendnc.version import __version__; print(__version__)").Trim()
+          if ($LASTEXITCODE -ne 0 -or -not $version) {
+            throw "Impossible de déterminer la version d'OpenDNC"
+          }
+          $tag = "v$version"
+          python tools/check_version.py --tag "$tag"
+          if ($LASTEXITCODE -ne 0) {
+            throw "Tag de release invalide : $tag"
+          }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
 
       - name: Valider le profil et exécuter les tests
         shell: pwsh
@@ -60,7 +77,7 @@ jobs:
             --core-commit "$env:GITHUB_SHA" `
             --profile-commit "$env:GITHUB_SHA"
 
-      - name: Publier les artefacts
+      - name: Conserver les artefacts du workflow
         uses: actions/upload-artifact@v4
         with:
           name: opendnc-windows-${{ github.run_number }}
@@ -69,3 +86,32 @@ jobs:
             build/installer/*.exe
             build/installer/*.sha256
             build/installer/build_info.json
+
+      - name: Publier la release GitHub
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          $tag = $env:RELEASE_TAG
+          $installer = Get-ChildItem -Path build/installer -Filter *.exe | Select-Object -First 1
+          $checksum = Get-ChildItem -Path build/installer -Filter *.sha256 | Select-Object -First 1
+          $buildInfo = Get-Item -Path build/installer/build_info.json -ErrorAction SilentlyContinue
+          if (-not $installer -or -not $checksum -or -not $buildInfo) {
+            throw "Artefacts de compilation introuvables"
+          }
+          $releaseExists = $false
+          try {
+            gh release view $tag --json tagName *> $null
+            $releaseExists = $LASTEXITCODE -eq 0
+          } catch {
+            $releaseExists = $false
+          }
+          if ($releaseExists) {
+            gh release upload $tag $installer.FullName $checksum.FullName $buildInfo.FullName --clobber
+          } else {
+            gh release create $tag $installer.FullName $checksum.FullName $buildInfo.FullName --target "$env:GITHUB_SHA" --title "OpenDNC $tag" --generate-notes
+          }
+          if ($LASTEXITCODE -ne 0) {
+            throw "Échec de la publication de la release $tag"
+          }

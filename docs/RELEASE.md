@@ -12,17 +12,16 @@ python tools/run_tests.py
 python tools/check_project.py
 ```
 
-3. Créer un tag :
-
-```powershell
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-4. Le workflow `release.yml` vérifie que le tag correspond à
-   `src/opendnc/version.py`, installe les dépendances, exécute les tests,
-   installe Inno Setup, compile l'application, génère l'installateur et publie
-   une release GitHub contenant :
+3. Dans GitHub Actions, ouvrir le workflow « Release Windows (manuelle) »
+   (`build-windows.yml`), cliquer sur « Run workflow » et renseigner
+   éventuellement un numéro de build. Le déclenchement reste exclusivement
+   manuel (`workflow_dispatch`) ; pousser un tag ne déclenche aucune
+   publication automatique.
+4. Le workflow déduit le tag `v<version>` depuis
+   `src/opendnc/version.py`, vérifie sa cohérence, exécute les tests, installe
+   Inno Setup, compile l'application, génère l'installateur puis crée la
+   release GitHub (ou remplace les fichiers joints si la release existe déjà)
+   contenant :
    - `OpenDNC-Setup-<MACHINE>-<version>.exe` ;
    - le fichier `.sha256` correspondant ;
    - `build_info.json`.

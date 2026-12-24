@@ -38,7 +38,6 @@ REQUIRED_FILES = (
     "docs/RELEASE.md",
     ".github/workflows/tests.yml",
     ".github/workflows/build-windows.yml",
-    ".github/workflows/release.yml",
 )
 
 

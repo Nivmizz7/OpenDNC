@@ -32,7 +32,8 @@ python tools/run_tests.py
 python tools/check_project.py
 ```
 
-9. Publier un tag de version et compiler l'installateur.
+9. Lancer le workflow manuel `build-windows.yml` pour compiler et publier
+   l'installateur.
 
 ## Manifeste `config/machine.json`
 
