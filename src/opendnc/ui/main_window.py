@@ -270,17 +270,23 @@ class MainWindow(QMainWindow):
         return panel
 
     def _load_logo_pixmap(self) -> QPixmap | None:
-        name = self.manifest.branding_logo or "logo.svg"
+        name = self.manifest.branding_logo or "OpenDNC.jpeg"
         assets_dir = self.service.paths.assets_dir
-        try:
-            assets_resolved = assets_dir.resolve()
-            candidate = (assets_dir / name).resolve()
-        except OSError:
-            return None
-        if not candidate.is_relative_to(assets_resolved):
-            LOGGER.warning("Logo machine hors du dossier assets ignoré : %s", name)
-            return None
-        if not candidate.is_file():
+        resource_root = self.service.paths.resource_root
+        candidate: Path | None = None
+        for base_dir in (assets_dir, resource_root):
+            try:
+                base_resolved = base_dir.resolve()
+                path = (base_dir / name).resolve()
+            except OSError:
+                continue
+            if not path.is_relative_to(base_resolved):
+                LOGGER.warning("Logo machine hors du dossier autorisé ignoré : %s", name)
+                continue
+            if path.is_file():
+                candidate = path
+                break
+        if candidate is None:
             return None
         if candidate.suffix.casefold() == ".svg":
             renderer = QSvgRenderer(str(candidate))

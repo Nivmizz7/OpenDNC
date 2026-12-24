@@ -43,9 +43,14 @@ def main(argv: list[str] | None = None) -> int:
     setup_logging(service.paths.log_file)
     build_info = load_build_info(service.paths.resource_root, service.manifest)
     app.setApplicationVersion(build_info.core_version)
-    icon_path = service.paths.assets_dir / "app.ico"
-    if icon_path.is_file():
-        app.setWindowIcon(QIcon(str(icon_path)))
+    for icon_path in (
+        service.paths.assets_dir / "OpenDNC.jpeg",
+        service.paths.resource_root / "OpenDNC.jpeg",
+        service.paths.assets_dir / "app.ico",
+    ):
+        if icon_path.is_file():
+            app.setWindowIcon(QIcon(str(icon_path)))
+            break
     apply_theme(app, service.settings.font_size)
     LOGGER.info(
         "Démarrage d'OpenDNC %s pour la machine %s",

@@ -14,11 +14,7 @@ QMainWindow, QDialog, QMessageBox {
     background-color: #c0c0c0;
 }
 QFrame#Header {
-    background: qlineargradient(
-        x1: 0, y1: 0, x2: 1, y2: 0,
-        stop: 0 #000080,
-        stop: 1 #1084d0
-    );
+    background-color: #000000;
     border-top: 2px solid #ffffff;
     border-left: 2px solid #ffffff;
     border-right: 2px solid #404040;
@@ -47,9 +43,9 @@ QLabel#SectionHint {
     color: #404040;
 }
 QLabel[status="ok"] {
-    color: #006600;
+    color: #000000;
     font-weight: bold;
-    background-color: #e6ffe6;
+    background-color: #22cc22;
     border-top: 2px solid #808080;
     border-left: 2px solid #808080;
     border-right: 2px solid #ffffff;
@@ -57,9 +53,9 @@ QLabel[status="ok"] {
     padding: 3px 8px;
 }
 QLabel[status="warn"] {
-    color: #805000;
+    color: #000000;
     font-weight: bold;
-    background-color: #ffffd0;
+    background-color: #ffcc00;
     border-top: 2px solid #808080;
     border-left: 2px solid #808080;
     border-right: 2px solid #ffffff;
@@ -67,7 +63,7 @@ QLabel[status="warn"] {
     padding: 3px 8px;
 }
 QLabel[status="off"] {
-    color: #404040;
+    color: #000000;
     font-weight: bold;
     background-color: #d4d0c8;
     border-top: 2px solid #808080;
@@ -77,9 +73,9 @@ QLabel[status="off"] {
     padding: 3px 8px;
 }
 QLabel[status="error"] {
-    color: #a80000;
+    color: #000000;
     font-weight: bold;
-    background-color: #ffe0e0;
+    background-color: #ff3b3b;
     border-top: 2px solid #808080;
     border-left: 2px solid #808080;
     border-right: 2px solid #ffffff;

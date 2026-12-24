@@ -13,6 +13,8 @@ datas = [
     (str(ROOT / "config"), "config"),
     (str(ROOT / "assets"), "assets"),
 ]
+if (ROOT / "OpenDNC.jpeg").is_file():
+    datas.append((str(ROOT / "OpenDNC.jpeg"), "."))
 if build_info.is_file():
     datas.append((str(build_info), "."))
 
