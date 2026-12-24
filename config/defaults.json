@@ -1,0 +1,21 @@
+{
+  "nas": {
+    "program_path": "\\\\NAS-ATELIER\\PROGRAMMES\\MACHINE"
+  },
+  "programs": {
+    "extensions": [
+      ".TXT",
+      ".ISO",
+      ".NC",
+      ".MPF",
+      ".SPF",
+      ".TAP"
+    ]
+  },
+  "storage": {
+    "directory": "Documents/OpenDNC"
+  },
+  "ui": {
+    "font_size": 10
+  }
+}

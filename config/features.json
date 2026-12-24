@@ -1,0 +1,8 @@
+{
+  "program_browser": true,
+  "local_program_storage": true,
+  "iso_viewer": true,
+  "nas_support": true,
+  "serial_transfer": false,
+  "drip_feed": false
+}
