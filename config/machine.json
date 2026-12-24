@@ -2,11 +2,11 @@
   "schema_version": 1,
   "machine_id": "generic",
   "display_name": "OpenDNC",
-  "manufacturer": "À définir",
-  "model": "À définir",
+  "manufacturer": "Standard",
+  "model": "Générique",
   "controller": {
-    "manufacturer": "À définir",
-    "model": "UNKNOWN"
+    "manufacturer": "Standard",
+    "model": "ISO"
   },
   "profile_version": "0.1.0",
   "minimum_core_version": "0.1.0",

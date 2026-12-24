@@ -115,6 +115,7 @@ class MainWindow(QMainWindow):
         header_layout.setSpacing(8)
 
         logo_label = QLabel()
+        logo_label.setObjectName("LogoLabel")
         logo = self._load_logo_pixmap()
         if logo is not None:
             logo_label.setPixmap(logo)
@@ -125,10 +126,22 @@ class MainWindow(QMainWindow):
         title_label = QLabel(self.manifest.display_name)
         title_label.setObjectName("TitleLabel")
         controller = self.manifest.controller
-        subtitle_label = QLabel(
-            f"OpenDNC · {self.manifest.manufacturer} {self.manifest.model} · "
-            f"CN {controller.manufacturer} {controller.model}"
-        )
+        machine_parts = [
+            part
+            for part in (self.manifest.manufacturer, self.manifest.model)
+            if part and part.casefold() not in {"à définir", "unknown"}
+        ]
+        controller_parts = [
+            part
+            for part in (controller.manufacturer, controller.model)
+            if part and part.casefold() not in {"à définir", "unknown"}
+        ]
+        subtitle_parts = ["OpenDNC"]
+        if machine_parts:
+            subtitle_parts.append(" ".join(machine_parts))
+        if controller_parts:
+            subtitle_parts.append(f"CN {' '.join(controller_parts)}")
+        subtitle_label = QLabel(" · ".join(subtitle_parts))
         subtitle_label.setObjectName("SubtitleLabel")
         title_layout.addWidget(title_label)
         title_layout.addWidget(subtitle_label)

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from PySide6.QtGui import QColor, QFont, QPalette
-from PySide6.QtWidgets import QApplication, QStyleFactory
+from PySide6.QtWidgets import QApplication
 
 STYLESHEET = """
 QWidget {
@@ -20,8 +20,10 @@ QFrame#Header {
     border-right: 2px solid #404040;
     border-bottom: 2px solid #404040;
 }
-QFrame#Header QLabel {
-    background: transparent;
+QFrame#Header QLabel#TitleLabel,
+QFrame#Header QLabel#SubtitleLabel,
+QFrame#Header QLabel#LogoLabel {
+    background-color: transparent;
 }
 QLabel#TitleLabel {
     font-size: 14pt;
@@ -100,10 +102,9 @@ QGroupBox::title {
 QPushButton {
     background-color: #c0c0c0;
     color: #000000;
-    border-top: 2px solid #ffffff;
-    border-left: 2px solid #ffffff;
-    border-right: 2px solid #404040;
-    border-bottom: 2px solid #404040;
+    border-style: solid;
+    border-width: 2px;
+    border-color: #ffffff #404040 #404040 #ffffff;
     padding: 4px 12px;
     min-height: 20px;
 }
@@ -112,48 +113,43 @@ QPushButton:hover {
 }
 QPushButton:pressed {
     background-color: #b8b8b8;
-    border-top: 2px solid #404040;
-    border-left: 2px solid #404040;
-    border-right: 2px solid #ffffff;
-    border-bottom: 2px solid #ffffff;
+    border-style: solid;
+    border-width: 2px;
+    border-color: #404040 #ffffff #ffffff #404040;
     padding: 5px 11px 3px 13px;
 }
 QPushButton:disabled {
     background-color: #c0c0c0;
     color: #808080;
-    border-top: 2px solid #dfdfdf;
-    border-left: 2px solid #dfdfdf;
-    border-right: 2px solid #808080;
-    border-bottom: 2px solid #808080;
+    border-style: solid;
+    border-width: 2px;
+    border-color: #dfdfdf #808080 #808080 #dfdfdf;
 }
 QPushButton[accent="true"] {
     background-color: #c0c0c0;
     color: #000080;
     font-weight: bold;
-    border-top: 2px solid #ffffff;
-    border-left: 2px solid #ffffff;
-    border-right: 2px solid #000000;
-    border-bottom: 2px solid #000000;
+    border-style: solid;
+    border-width: 2px;
+    border-color: #ffffff #000000 #000000 #ffffff;
 }
 QPushButton[accent="true"]:hover {
     background-color: #ccccdc;
 }
 QPushButton[accent="true"]:pressed {
     background-color: #b4b4c4;
-    border-top: 2px solid #000000;
-    border-left: 2px solid #000000;
-    border-right: 2px solid #ffffff;
-    border-bottom: 2px solid #ffffff;
+    border-style: solid;
+    border-width: 2px;
+    border-color: #000000 #ffffff #ffffff #000000;
     padding: 5px 11px 3px 13px;
 }
 QPushButton[accent="true"]:disabled {
     background-color: #c0c0c0;
     color: #808080;
     font-weight: bold;
-    border-top: 2px solid #dfdfdf;
-    border-left: 2px solid #dfdfdf;
-    border-right: 2px solid #808080;
-    border-bottom: 2px solid #808080;
+    border-style: solid;
+    border-width: 2px;
+    border-color: #dfdfdf #808080 #808080 #dfdfdf;
 }
 QLineEdit, QSpinBox, QComboBox {
     background-color: #ffffff;
@@ -363,11 +359,7 @@ def _build_retro_palette() -> QPalette:
 
 
 def apply_theme(app: QApplication, font_size: int = 10) -> None:
-    available = {name.casefold(): name for name in QStyleFactory.keys()}
-    if "windows" in available:
-        app.setStyle(available["windows"])
-    else:
-        app.setStyle("Fusion")
+    app.setStyle("Fusion")
     app.setPalette(_build_retro_palette())
     font = QFont()
     font.setFamilies(["Tahoma", "MS Sans Serif", "Microsoft Sans Serif", "DejaVu Sans", "Arial"])
