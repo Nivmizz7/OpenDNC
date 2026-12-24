@@ -2,9 +2,9 @@
 
 ## Publication d'une version
 
-1. Vérifier que le dépôt est propre et que la version souhaitée figure dans
-   `src/opendnc/version.py` et `pyproject.toml`.
-2. Vérifier la cohérence du profil machine :
+1. Vérifier que le dépôt est propre et que le profil machine est cohérent
+   avec `src/opendnc/version.py` et `pyproject.toml`.
+2. Vérifier localement :
 
 ```powershell
 python tools/validate_profile.py
@@ -13,21 +13,25 @@ python tools/check_project.py
 ```
 
 3. Dans GitHub Actions, ouvrir le workflow « Release Windows (manuelle) »
-   (`build-windows.yml`), cliquer sur « Run workflow » et renseigner
-   éventuellement un numéro de build. Le déclenchement reste exclusivement
-   manuel (`workflow_dispatch`) ; pousser un tag ne déclenche aucune
-   publication automatique.
-4. Le workflow déduit le tag `v<version>` depuis
-   `src/opendnc/version.py`, vérifie sa cohérence, exécute les tests, installe
-   Inno Setup, compile l'application, génère l'installateur puis crée la
-   release GitHub (ou remplace les fichiers joints si la release existe déjà)
+   (`build-windows.yml`), cliquer sur « Run workflow », renseigner le champ
+   `version` (par exemple `1.2.0` ou `v1.2.0`) et éventuellement un numéro de
+   build. Si `version` est vide, `src/opendnc/version.py` est utilisée. Le
+   déclenchement reste exclusivement manuel (`workflow_dispatch`) ; pousser un
+   tag ne déclenche aucune publication automatique.
+4. Le workflow applique la version demandée à sa copie de travail, déduit le
+   tag `v<version>`, vérifie sa cohérence, exécute les tests, installe Inno
+   Setup, compile l'application, génère l'installateur puis crée la release
+   GitHub (ou remplace les fichiers joints si la release existe déjà)
    contenant :
    - `OpenDNC-Setup-<MACHINE>-<version>.exe` ;
    - le fichier `.sha256` correspondant ;
    - `build_info.json`.
 
 La compilation n'utilise que le dépôt courant. Aucune version de logiciel ou
-de configuration n'est récupérée silencieusement depuis un autre dépôt.
+de configuration n'est récupérée silencieusement depuis un autre dépôt. Pour
+conserver un dépôt cohérent, reporter la version publiée dans
+`src/opendnc/version.py` et `pyproject.toml` (ou utiliser
+`python tools/set_version.py --version 1.2.0`).
 
 ## Mise à jour hors ligne d'un poste machine
 

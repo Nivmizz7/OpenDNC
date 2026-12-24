@@ -66,7 +66,7 @@ class CodeView(QPlainTextEdit):
         if not block.isValid():
             return
         selection = QTextEdit.ExtraSelection()
-        selection.format.setBackground(QColor("#4b3c16"))
+        selection.format.setBackground(QColor("#ffff80"))
         selection.format.setProperty(QTextFormat.FullWidthSelection, True)
         selection.cursor = QTextCursor(block)
         self.setExtraSelections([selection])
@@ -104,14 +104,17 @@ class CodeView(QPlainTextEdit):
 
     def line_number_area_paint_event(self, event) -> None:
         painter = QPainter(self.line_number_area)
-        painter.fillRect(event.rect(), QColor("#0c1218"))
+        painter.fillRect(event.rect(), QColor("#dfdfdf"))
+        painter.setPen(QColor("#808080"))
+        gutter_right = self.line_number_area.width() - 1
+        painter.drawLine(gutter_right, event.rect().top(), gutter_right, event.rect().bottom())
         block = self.firstVisibleBlock()
         block_number = block.blockNumber()
         top = round(
             self.blockBoundingGeometry(block).translated(self.contentOffset()).top()
         )
         bottom = top + round(self.blockBoundingRect(block).height())
-        painter.setPen(QColor("#6d7f90"))
+        painter.setPen(QColor("#404040"))
         while block.isValid() and top <= event.rect().bottom():
             if block.isVisible() and bottom >= event.rect().top():
                 number = block_number + 1 + self._line_offset

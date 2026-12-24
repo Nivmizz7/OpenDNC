@@ -31,6 +31,7 @@ REQUIRED_FILES = (
     "packaging/entrypoint.py",
     "tools/validate_profile.py",
     "tools/build_installer.py",
+    "tools/set_version.py",
     "docs/ARCHITECTURE.md",
     "docs/DEVELOPER.md",
     "docs/MACHINE.md",

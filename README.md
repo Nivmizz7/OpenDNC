@@ -233,12 +233,16 @@ compilation : seuls les fichiers du dépôt courant sont utilisés.
 
 ## Publication et mise à jour hors ligne
 
-1. Le dépôt doit contenir la version voulue dans `src/opendnc/version.py` et
-   `pyproject.toml`, ainsi que le profil machine à jour.
-2. Dans GitHub Actions, lancer manuellement le workflow
-   `build-windows.yml` (« Run workflow »). Il déduit le tag `v<version>`,
-   vérifie la version, lance les tests, compile et publie la release GitHub
-   avec l'installateur `.exe`, son empreinte SHA-256 et `build_info.json`.
+1. Dans GitHub Actions, lancer manuellement le workflow
+   `build-windows.yml` (« Run workflow »). Renseigner le champ `version`
+   (par exemple `1.2.0` ou `v1.2.0`) et, si besoin, le numéro de build. Si le
+   champ `version` est vide, la version de `src/opendnc/version.py` est
+   utilisée.
+2. Le workflow applique la version demandée, déduit le tag `v<version>`,
+   vérifie la version, lance les tests, compile et crée ou met à jour la
+   release GitHub avec l'installateur `.exe`, son empreinte SHA-256 et
+   `build_info.json`. Pour garder le dépôt cohérent, reporter la version
+   publiée dans `src/opendnc/version.py` et `pyproject.toml`.
    Aucune publication automatique n'est déclenchée par un tag.
 3. Télécharger l'installateur sur un poste connecté, le copier sur une clé USB
    ou un support local, puis l'exécuter sur le PC machine hors ligne.

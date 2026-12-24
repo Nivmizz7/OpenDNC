@@ -125,11 +125,12 @@ Variables et définitions importantes :
 
 - `tests.yml` : validation, contrôles de cohérence, compilation Python et tests
   sur Linux et Windows.
-- `build-windows.yml` : déclenché manuellement (`workflow_dispatch`), vérifie
-  la version, teste, compile l'installateur Windows puis crée ou met à jour la
-  release GitHub `v<version>` avec l'installateur `.exe`, son `.sha256` et
-  `build_info.json`. Le tag de release est déduit de
-  `src/opendnc/version.py` ; aucun tag poussé automatiquement ne déclenche de
+- `build-windows.yml` : déclenché manuellement (`workflow_dispatch`), accepte
+  le champ `version` (sinon `src/opendnc/version.py`), met à jour la copie de
+  travail via `tools/set_version.py`, vérifie la version, teste, compile
+  l'installateur Windows puis crée ou met à jour la release GitHub
+  `v<version>` avec l'installateur `.exe`, son `.sha256` et
+  `build_info.json`. Aucun tag poussé automatiquement ne déclenche de
   publication.
 
 Aucun secret n'est nécessaire pour un dépôt public. Pour un dépôt privé,
@@ -143,8 +144,10 @@ minimales (`contents: write` pour publier une release).
 - `profile_version` dans `machine.json` est distincte de la version du
   logiciel : elle identifie la révision du profil machine.
 - Les releases manuelles sont publiées avec le tag `vMAJEUR.MINEUR.CORRECTIF`
-  déduit de `src/opendnc/version.py` ; pour publier une nouvelle version,
-  modifier la version dans `src/opendnc/version.py` et `pyproject.toml`.
+  correspondant au champ `version` du workflow ou, s'il est vide, à
+  `src/opendnc/version.py`. Pour conserver le dépôt cohérent, mettre à jour
+  `src/opendnc/version.py` et `pyproject.toml` avec
+  `python tools/set_version.py --version MAJEUR.MINEUR.CORRECTIF`.
 - Chaque build enregistre les versions et commits exacts dans
   `build_info.json`.
 

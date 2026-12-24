@@ -17,6 +17,7 @@ from tests.helpers import (
     base_manifest,
     write_profile,
 )
+from tools import set_version as set_version_tool
 from tools import validate_profile
 from tools.build_installer import BuildError, build
 from tools.build_metadata import (
@@ -148,6 +149,28 @@ class BuildMetadataTests(unittest.TestCase):
             code = validate_profile.main(["--config-dir", str(config_dir)])
         self.assertEqual(code, 1)
         self.assertIn("Profil invalide", errors.getvalue())
+
+    def test_set_version_updates_version_file_and_pyproject(self) -> None:
+        root = self.tmp / "versioned"
+        package = root / "src" / "opendnc"
+        package.mkdir(parents=True)
+        version_path = package / "version.py"
+        version_path.write_text(
+            '__version__ = "0.1.0"\nAPP_NAME = "OpenDNC"\n', encoding="utf-8"
+        )
+        pyproject_path = root / "pyproject.toml"
+        pyproject_path.write_text(
+            '[project]\nname = "opendnc"\nversion = "0.1.0"\n\n'
+            '[tool.other]\nversion = "9.9.9"\n',
+            encoding="utf-8",
+        )
+        self.assertEqual(set_version_tool.set_version(root, "v1.2.3"), "1.2.3")
+        self.assertIn('__version__ = "1.2.3"', version_path.read_text("utf-8"))
+        pyproject = tomllib.loads(pyproject_path.read_text("utf-8"))
+        self.assertEqual(pyproject["project"]["version"], "1.2.3")
+        self.assertEqual(pyproject["tool"]["other"]["version"], "9.9.9")
+        with self.assertRaises(ValueError):
+            set_version_tool.set_version(root, "1.2")
 
     def test_project_metadata_consistency(self) -> None:
         pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text("utf-8"))

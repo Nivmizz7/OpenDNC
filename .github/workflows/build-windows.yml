@@ -3,6 +3,10 @@ name: Release Windows (manuelle)
 on:
   workflow_dispatch:
     inputs:
+      version:
+        description: "Version de la release (ex. 1.2.0 ou v1.2.0). Vide = version de src/opendnc/version.py"
+        required: false
+        default: ""
       build_number:
         description: "Numéro de build (optionnel)"
         required: false
@@ -37,12 +41,20 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt -r requirements-dev.txt
 
-      - name: Déterminer et vérifier le tag de release
+      - name: Déterminer et appliquer la version de release
         id: release
         shell: pwsh
         env:
+          REQUESTED_VERSION: ${{ inputs.version }}
           PYTHONPATH: src
         run: |
+          $requested = "$env:REQUESTED_VERSION".Trim()
+          if ($requested) {
+            python tools/set_version.py --version "$requested"
+            if ($LASTEXITCODE -ne 0) {
+              throw "Version de release invalide : $requested"
+            }
+          }
           $version = (python -c "from opendnc.version import __version__; print(__version__)").Trim()
           if ($LASTEXITCODE -ne 0 -or -not $version) {
             throw "Impossible de déterminer la version d'OpenDNC"
@@ -52,6 +64,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) {
             throw "Tag de release invalide : $tag"
           }
+          "version=$version" >> $env:GITHUB_OUTPUT
           "tag=$tag" >> $env:GITHUB_OUTPUT
 
       - name: Valider le profil et exécuter les tests
@@ -100,17 +113,20 @@ jobs:
           if (-not $installer -or -not $checksum -or -not $buildInfo) {
             throw "Artefacts de compilation introuvables"
           }
+          $repo = $env:GITHUB_REPOSITORY
           $releaseExists = $false
           try {
-            gh release view $tag --json tagName *> $null
+            gh release view $tag --repo $repo --json tagName *> $null
             $releaseExists = $LASTEXITCODE -eq 0
           } catch {
             $releaseExists = $false
           }
           if ($releaseExists) {
-            gh release upload $tag $installer.FullName $checksum.FullName $buildInfo.FullName --clobber
+            Write-Host "Mise à jour de la release existante $tag"
+            gh release upload $tag $installer.FullName $checksum.FullName $buildInfo.FullName --repo $repo --clobber
           } else {
-            gh release create $tag $installer.FullName $checksum.FullName $buildInfo.FullName --target "$env:GITHUB_SHA" --title "OpenDNC $tag" --generate-notes
+            Write-Host "Création de la release $tag"
+            gh release create $tag $installer.FullName $checksum.FullName $buildInfo.FullName --repo $repo --target "$env:GITHUB_SHA" --title "OpenDNC $tag" --generate-notes
           }
           if ($LASTEXITCODE -ne 0) {
             throw "Échec de la publication de la release $tag"

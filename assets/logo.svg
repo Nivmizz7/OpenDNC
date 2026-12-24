@@ -1,11 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect x="1" y="1" width="126" height="126" fill="#10161d" stroke="#2b3948" stroke-width="2"/>
-  <rect x="9" y="9" width="110" height="110" fill="#0c1218" stroke="#3b98c8" stroke-width="2"/>
-  <path d="M24 38 H72 L84 50" fill="none" stroke="#3b98c8" stroke-width="4" stroke-linecap="square"/>
-  <path d="M24 56 H56" fill="none" stroke="#3b98c8" stroke-width="4" stroke-linecap="square"/>
-  <path d="M24 74 H48" fill="none" stroke="#3b98c8" stroke-width="4" stroke-linecap="square"/>
-  <path d="M24 92 H70 L88 74" fill="none" stroke="#3b98c8" stroke-width="4" stroke-linecap="square"/>
-  <circle cx="82" cy="62" r="19" fill="#0c1218" stroke="#e4b35a" stroke-width="4"/>
-  <circle cx="82" cy="62" r="5" fill="#e4b35a"/>
-  <path d="M82 43 V31 M82 93 V81 M63 62 H47" fill="none" stroke="#e4b35a" stroke-width="3"/>
+  <rect x="0" y="0" width="128" height="128" fill="#c0c0c0"/>
+  <path d="M0 128 V0 H128" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <path d="M128 0 V128 H0" fill="none" stroke="#404040" stroke-width="4"/>
+  <rect x="10" y="10" width="108" height="108" fill="#000080"/>
+  <path d="M10 118 V10 H118" fill="none" stroke="#808080" stroke-width="3"/>
+  <path d="M118 10 V118 H10" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <path d="M24 38 H72 L84 50" fill="none" stroke="#00ffff" stroke-width="5" stroke-linecap="square"/>
+  <path d="M24 56 H56" fill="none" stroke="#00ffff" stroke-width="5" stroke-linecap="square"/>
+  <path d="M24 74 H48" fill="none" stroke="#00ffff" stroke-width="5" stroke-linecap="square"/>
+  <path d="M24 92 H70 L88 74" fill="none" stroke="#00ffff" stroke-width="5" stroke-linecap="square"/>
+  <circle cx="82" cy="62" r="19" fill="#000080" stroke="#ffff00" stroke-width="5"/>
+  <circle cx="82" cy="62" r="5" fill="#ffff00"/>
+  <path d="M82 43 V31 M82 93 V81 M63 62 H47" fill="none" stroke="#ffff00" stroke-width="4"/>
 </svg>
